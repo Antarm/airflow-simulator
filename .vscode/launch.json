@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [{
+    "name": "Airflow Simulator",
+    "type": "cppvsdbg",
+    "request": "launch",
+    "program": "${workspaceFolder}/build/Debug/AirflowSimulator.exe",
+    "cwd": "${workspaceFolder}",
+    "preLaunchTask": "Build Airflow"
+  }]
+}

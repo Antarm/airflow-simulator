@@ -1,0 +1,13 @@
+/build/
+/out/
+/vcpkg_installed/
+CMakeUserPresets.json
+.vs/
+.cache/
+*.user
+*.suo
+*.obj
+*.pdb
+*.exe
+*.ilk
+/.vscode/settings.json
