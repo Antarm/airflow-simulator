@@ -2,21 +2,17 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Configure Airflow",
-      "type": "process",
-      "command": "cmake",
-      "args": ["--preset", "windows"],
-      "options": { "env": { "VCPKG_ROOT": "${config:cmake.environment.VCPKG_ROOT}" } },
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
       "problemMatcher": []
     },
     {
-      "label": "Build Airflow",
-      "type": "process",
-      "command": "cmake",
-      "args": ["--build", "--preset", "debug"],
-      "dependsOn": "Configure Airflow",
+      "type": "npm",
+      "script": "build",
       "group": { "kind": "build", "isDefault": true },
-      "problemMatcher": "$msCompile"
-    }
+      "problemMatcher": "$tsc"
+    },
+    { "type": "npm", "script": "preview", "problemMatcher": [] }
   ]
 }
