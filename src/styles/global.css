@@ -1,9 +1,149 @@
+:root {
+  --primary-color: #653025;
+  --secondary-color: #e7ceb4;
+  --accent-color: #f2b66d;
+  --black: #111111;
+  --font: 'Archivo Black', Arial, sans-serif;
+}
+
 body {
   margin: 0;
-  background-color: #181818;
+  background-color: var(--primary-color);
+  font-family: var(--font);
+}
+
+.top-bar {
+  background-color: var(--primary-color);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px clamp(20px, 4vw, 48px);
+  color: var(--secondary-color);
+}
+
+.logo {
+  cursor: pointer;
+  width: 48px;
+  height: 48px;
+}
+
+.login-button,
+.actions button {
+  font: inherit;
+  font-weight: 700;
+  color: var(--black);
+  background-color: var(--button-color, var(--secondary-color));
+  padding: 10px 22px;
+  border: none;
+  border-radius: 100px;
+  transition: background-color 400ms ease-in-out;
+  cursor: pointer;
+}
+
+.login-button:hover,
+.actions button:hover {
+  background-color: color-mix(
+    in srgb,
+    var(--button-color, var(--secondary-color)) 90%,
+    black
+  );
+}
+
+#root {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 main {
-  min-height: 100vh;
-  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  width: min(88%, 70rem);
+  margin-inline: auto;
+  place-items: center;
+  align-content: center;
+  gap: 32px 4%;
+  padding-block: 24px 48px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif;
+  font-size: clamp(1.875rem, 4.3vw, 3.875rem);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: #fff5e9;
+}
+
+.intro h1 span {
+  display: block;
+  color: var(--accent-color);
+}
+
+.intro p {
+  margin: 24px 0 0;
+  max-width: 42ch;
+  color: #fff5e9;
+  font:
+    400 clamp(1rem, 1.4vw, 1.25rem) / 1.55 Arial,
+    sans-serif;
+}
+
+.tower-preview {
+  width: min(90%, 50dvh, 31rem);
+  aspect-ratio: 1;
+  min-width: 0;
+  cursor: grab;
+  background: radial-gradient(
+    ellipse 46% 5% at 50% 94%,
+    #270e0970,
+    transparent
+  );
+}
+
+.tower-preview:active {
+  cursor: grabbing;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: grid;
+  width: min(100%, 44rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 16px;
+}
+
+.actions button {
+  padding: 16px 32px;
+  font-size: 1.125rem;
+}
+
+.download-button {
+  --button-color: var(--accent-color);
+}
+
+@media (max-width: 48rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+
+  .intro h1 {
+    font-size: clamp(1.75rem, 7.25vw, 3rem);
+  }
+
+  .intro p {
+    margin: 16px auto 0;
+  }
+
+  .tower-preview {
+    width: min(78%, 34dvh, 20rem);
+  }
 }
