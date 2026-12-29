@@ -1,0 +1,78 @@
+.simulator {
+  display: flex;
+  background: white;
+  color: #25211f;
+}
+
+.part-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 10px;
+  border-right: 1px solid #ece7e4;
+}
+
+.part-tabs button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  min-height: clamp(46px, 7dvh, 64px);
+  border: 0;
+  border-radius: 8px;
+  background: white;
+  color: #5c5957;
+  font:
+    600 12px Arial,
+    sans-serif;
+  cursor: pointer;
+}
+
+.part-tabs svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  border-radius: 5px;
+  background-color: transparent;
+  box-shadow: 0 0 0 3px transparent;
+  transition:
+    background-color 200ms ease-in-out,
+    box-shadow 200ms ease-in-out;
+}
+
+.part-tabs button:hover svg {
+  background-color: #ededed;
+  box-shadow: 0 0 0 3px #ededed;
+}
+
+.part-tabs button[aria-selected='true'] {
+  color: var(--primary-color);
+  box-shadow: inset 3px 0 var(--primary-color);
+}
+
+#part-panel {
+  flex: 1;
+  padding: clamp(16px, 3vw, 40px);
+}
+
+#part-panel h1 {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+@media (max-width: 38rem) {
+  .part-tabs {
+    padding: 8px 4px;
+  }
+
+  .part-tabs button {
+    padding: 6px;
+    font-size: 11px;
+  }
+}

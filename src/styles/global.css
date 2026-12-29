@@ -31,7 +31,7 @@ body {
 }
 
 .login-button,
-.actions button {
+.actions > * {
   font: inherit;
   font-weight: 700;
   color: var(--black);
@@ -44,7 +44,7 @@ body {
 }
 
 .login-button:hover,
-.actions button:hover {
+.actions > *:hover {
   background-color: color-mix(
     in srgb,
     var(--button-color, var(--secondary-color)) 90%,
@@ -119,9 +119,11 @@ main {
   gap: 16px;
 }
 
-.actions button {
+.actions > * {
   padding: 16px 32px;
   font-size: 1.125rem;
+  text-align: center;
+  text-decoration: none;
 }
 
 .download-button {
